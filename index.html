@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b1a">
+<meta name="description" content="فورجكس: حوّل فكرتك الهندسية إلى خطة تنفيذ كاملة بالذكاء الاصطناعي">
+<title>Forjex | فورجكس – مصنع المشاريع الهندسية</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b1a;--card:rgba(255,255,255,.05);--bd:rgba(255,255,255,.1);--tx:#e8ecf8;--mu:#93a0c4;--a:#22d3ee;--b:#8b5cf6;--ok:#34d399;--wr:#fbbf24;--er:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#2a1b6e55,transparent),radial-gradient(700px 400px at 0 10%,#0e7490 33,transparent),var(--bg);color:var(--tx);min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:1100px;margin:auto;padding:14px}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:#070b1acc;border-bottom:1px solid var(--bd)}
+header .wrap{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;cursor:pointer;margin-inline-end:auto}
+.logo img{width:34px;height:34px;border-radius:9px}
+.logo small{display:block;font-size:10px;color:var(--mu);font-weight:400;margin-top:-4px}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 14px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+button:hover,.btn:hover{border-color:var(--a);transform:translateY(-1px)}
+.pri{background:linear-gradient(135deg,var(--a),var(--b));border:0;color:#04101f;font-weight:800}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:14px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.3;font-weight:800}
+h1 span,.grad{background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:20px;margin-bottom:10px}h3{font-size:16px;margin-bottom:6px}
+p,li{color:var(--mu);line-height:1.8}
+.hero{padding:34px 8px;text-align:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.stat{text-align:center}.stat b{font-size:30px;display:block}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--tx);background:#0d1430;border:1px solid var(--bd);border-radius:12px;padding:11px;outline:0}
+input:focus,textarea:focus,select:focus{border-color:var(--a)}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
+.tabs button{white-space:nowrap}.tabs button.on{background:linear-gradient(135deg,var(--a),var(--b));color:#04101f;border:0;font-weight:800}
+.pane{display:none}.pane.on{display:block}
+.bar{height:8px;border-radius:9px;background:#ffffff14;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b))}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;border-bottom:1px solid var(--bd);text-align:start}th{color:var(--a)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:#22d3ee22;color:var(--a);font-size:12px;margin:2px}
+.ph{border-inline-start:3px solid var(--b);padding-inline-start:14px;margin-bottom:14px}
+pre{background:#050816;border:1px solid var(--bd);border-radius:12px;padding:14px;overflow:auto;direction:ltr;text-align:left;font-size:13px;color:#a5f3fc;white-space:pre-wrap}
+canvas{width:100%;height:220px;display:block}
+.chat{max-height:380px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.m{padding:10px 13px;border-radius:14px;max-width:88%;white-space:pre-wrap;line-height:1.7;font-size:14px}.m.u{align-self:flex-start;background:#8b5cf633}.m.a{align-self:flex-end;background:#22d3ee1f}
+.ad{border:1px dashed var(--bd);border-radius:14px;text-align:center;padding:18px;color:var(--mu);font-size:12px;margin:14px 0}
+footer{text-align:center;padding:24px 14px 40px;color:var(--mu);font-size:13px}footer .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111a3a;border:1px solid var(--a);padding:11px 18px;border-radius:14px;z-index:20;display:none;max-width:90vw}
+dialog{margin:auto;background:#0b1230;color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:20px;width:min(480px,92vw)}dialog::backdrop{background:#000a}
+.spin{width:44px;height:44px;border:4px solid #ffffff22;border-top-color:var(--a);border-radius:50%;animation:s 1s linear infinite;margin:20px auto}@keyframes s{to{transform:rotate(360deg)}}
+@media print{header,footer,.tabs,.ad,.noprint{display:none!important}body{background:#fff;color:#000}.pane{display:block!important}*{color:#000!important;background:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="logo" onclick="home()"><img src="icon.svg" alt=""><div>Forjex <small>فورجكس</small></div></div>
+<button id="inst" class="noprint" style="display:none" onclick="install()">⬇ تثبيت</button>
+<button class="noprint" onclick="form()">＋ مشروع</button>
+<button class="noprint" onclick="$('#cfg').showModal()">⚙</button>
+</div></header>
+<main class="wrap" id="app"></main>
+<div class="wrap"><div class="ad">مساحة إعلانية – ضع هنا كود Google AdSense بعد الموافقة على موقعك</div></div>
+<footer>
+<b class="grad">Forjex</b> – صُمم وطُوّر بواسطة <b>Moslim Ebrahim</b>
+<div class="links">
+<a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/in/moslim-ebrahim-0ba71b2b9/">LinkedIn</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/share/1F51FLGJFY/">Facebook</a>
+<a class="btn" target="_blank" rel="noopener" href="https://github.com/moslimebrahem69-ai/-">GitHub</a>
+<a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/201017098353">واتساب</a>
+</div>© 2026 جميع الحقوق محفوظة</footer>
+<div id="toast"></div>
+<dialog id="cfg"><h2>⚙ إعدادات الذكاء الاصطناعي (مجاني)</h2>
+<label>المزوّد</label><select id="cp" onchange="cfgHint()"><option value="gemini">Google Gemini</option><option value="groq">Groq</option><option value="openrouter">OpenRouter (نماذج مجانية)</option></select>
+<label>المفتاح المجاني (API Key)</label><input id="ck" type="password" placeholder="الصق المفتاح هنا" autocomplete="off">
+<label>اسم الموديل (اتركه فارغاً للافتراضي)</label><input id="cm" dir="ltr">
+<p id="ch" style="font-size:13px;margin-top:8px"></p>
+<p style="font-size:12px">المفتاح يُحفظ في متصفحك فقط ولا يُرسل إلا لمزوّد الذكاء الاصطناعي.</p>
+<div style="display:flex;gap:8px;margin-top:12px"><button class="pri" onclick="saveCfg()">حفظ</button><button onclick="$('#cfg').close()">إغلاق</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let P=ld('fx_p',[]),C=ld('fx_c',{p:'gemini',k:'',m:''}),cur=null,def,dp=null;
+const save=()=>{try{localStorage.setItem('fx_p',JSON.stringify(P))}catch{toast('المساحة ممتلئة')}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)};
+const PV={gemini:{m:'gemini-2.5-flash',u:'https://aistudio.google.com/apikey'},groq:{m:'llama-3.3-70b-versatile',u:'https://console.groq.com/keys'},openrouter:{m:'meta-llama/llama-3.3-70b-instruct:free',u:'https://openrouter.ai/keys'}};
+function cfgHint(){const v=PV[$('#cp').value];$('#cm').placeholder=v.m;$('#ch').innerHTML='احصل على مفتاح مجاني من: <a style="color:var(--a)" target="_blank" rel="noopener" href="'+v.u+'">'+v.u.replace('https://','')+'</a>'}
+function saveCfg(){C={p:$('#cp').value,k:$('#ck').value.trim(),m:$('#cm').value.trim()};localStorage.setItem('fx_c',JSON.stringify(C));$('#cfg').close();toast('تم حفظ الإعدادات ✓')}
+$('#cp').value=C.p;$('#ck').value=C.k;$('#cm').value=C.m;cfgHint();
+
+async function ai(msgs,sys,json){
+ if(!C.k){$('#cfg').showModal();throw Error('أدخل مفتاح الذكاء الاصطناعي المجاني أولاً')}
+ const m=C.m||PV[C.p].m;let r,d;
+ if(C.p==='gemini'){
+  r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(m)+':generateContent?key='+encodeURIComponent(C.k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:msgs.map(x=>({role:x.role==='user'?'user':'model',parts:[{text:x.content}]})),generationConfig:json?{responseMimeType:'application/json'}:{}})});
+  d=await r.json();if(!r.ok)throw Error(d.error?.message||r.status);return d.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||''}
+ const u=C.p==='groq'?'https://api.groq.com/openai/v1/chat/completions':'https://openrouter.ai/api/v1/chat/completions';
+ r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+C.k},body:JSON.stringify({model:m,messages:[{role:'system',content:sys},...msgs],...(json&&C.p==='groq'?{response_format:{type:'json_object'}}:{})})});
+ d=await r.json();if(!r.ok)throw Error(d.error?.message||r.status);return d.choices?.[0]?.message?.content||''}
+
+function home(){cur=null;const n=P.length,av=n?Math.round(P.reduce((a,p)=>a+(p.evaluation?.innovationScore||0),0)/n):0,bu=P.reduce((a,p)=>a+(p.costs?.recommendedBudget||0),0);
+ $('#app').innerHTML=`<section class="hero"><h1>حوّل فكرتك الهندسية إلى <span>مشروع كامل</span></h1><p style="max-width:620px;margin:10px auto 18px">خطة تنفيذ، قائمة مكونات، ميزانية، محاكاة تكلفة، تحليل مخاطر، كود جاهز ومرشد ذكي – في دقيقة واحدة وبالمجان.</p><button class="pri" onclick="form()">ابدأ مشروعك الأول ←</button></section>
+ <div class="grid"><div class="card stat"><b class="grad">${n}</b><p>المشاريع</p></div><div class="card stat"><b class="grad">${av}%</b><p>متوسط الابتكار</p></div><div class="card stat"><b class="grad">$${bu.toLocaleString()}</b><p>إجمالي الميزانية</p></div></div>
+ <h2>مشاريعي</h2><div class="grid">${P.map((p,i)=>`<div class="card" style="cursor:pointer" onclick="show(${i})"><h3>${esc(p.title)}</h3><span class="tag">${esc(p.analyzer?.category||p.field)}</span><p style="font-size:13px;margin-top:6px">${esc((p.description||'').slice(0,90))}</p><div class="bar"><i style="width:${+p.evaluation?.overallScore||0}%"></i></div><button onclick="event.stopPropagation();del(${i})" style="padding:4px 10px;font-size:12px">حذف</button></div>`).join('')||'<div class="card"><p>لا توجد مشاريع بعد.</p></div>'}</div>`}
+function form(){$('#app').innerHTML=`<div class="card"><h2>مشروع جديد</h2><label>عنوان المشروع</label><input id="f1"><label>وصف الفكرة</label><textarea id="f2" rows="4"></textarea>
+<div class="row"><div><label>المجال</label><select id="f3"><option>ميكاترونكس</option><option>كهرباء</option><option>ميكانيكا</option><option>برمجيات</option><option>إلكترونيات</option></select></div><div><label>الصعوبة</label><select id="f4"><option>مبتدئ</option><option selected>متوسط</option><option>متقدم</option></select></div></div>
+<div class="row"><div><label>الميزانية ($)</label><input id="f5" type="number" value="500"></div><div><label>عدد الفريق</label><input id="f6" type="number" value="3"></div><div><label>المدة (أسابيع)</label><input id="f7" type="number" value="12"></div></div>
+<br><button class="pri" onclick="gen()">✨ ولّد خطة المشروع</button></div>`}
+async function gen(){const f={title:$('#f1').value.trim(),description:$('#f2').value.trim(),field:$('#f3').value,difficulty:$('#f4').value,budget:$('#f5').value,teamSize:$('#f6').value,duration:$('#f7').value};
+ if(!f.title||!f.description)return toast('اكتب العنوان والوصف');
+ $('#app').innerHTML='<div class="card" style="text-align:center"><div class="spin"></div><h2>جارٍ بناء مشروعك...</h2><p>الذكاء الاصطناعي يصمم النظام ويكتب الكود (قد يستغرق دقيقة)</p></div>';
+ const sys=`You are "Forjex", an expert engineering project supervisor. Respond entirely in Arabic (except code and JSON keys). Return ONLY one valid JSON object, no markdown. Keys: {"analyzer":{"category":str,"complexity":str,"requiredSkills":[str],"feasibilityScore":0-100,"estimatedTimeWeeks":num},"components":[{"name":str,"type":str,"purpose":str,"quantity":num,"estimatedPriceUSD":num,"priority":"high|medium|low"}],"costs":{"hardwareCost":num,"softwareCost":num,"manufacturingCost":num,"testingCost":num,"minimumBudget":num,"recommendedBudget":num,"premiumBudget":num},"roadmap":[{"phaseNumber":num,"title":str,"objectives":str,"tasks":[str],"deliverables":str,"estimatedDays":num}],"diagrams":[{"name":str,"description":str}],"risks":[{"problem":str,"cause":str,"probability":str,"severity":str,"solution":str,"prevention":str}],"evaluation":{"innovationScore":0-100,"marketValueScore":0-100,"technicalDifficultyScore":0-100,"overallScore":0-100,"improvementSuggestions":[str]},"code":{"language":str,"snippet":str,"explanation":str},"visuals":{"mainRenderTitle":str,"mainRenderDescription":str,"imageSearchKeyword":"English keywords"}}`;
+ try{const t=await ai([{role:'user',content:Object.entries(f).map(([k,v])=>k+': '+v).join('\n')}],sys,true);
+  const j=JSON.parse((t.match(/\{[\s\S]*\}/)||[t])[0]);P.unshift({...f,...j,id:Date.now(),chat:[]});save();show(0)}
+ catch(e){toast('خطأ: '+e.message);form()}}
+function del(i){if(confirm('حذف هذا المشروع؟')){P.splice(i,1);save();home()}}
+const T=['نظرة عامة','المكونات','الخطة','التكلفة والمحاكاة','المخاطر','الكود','الوسائط','المرشد'];
+function show(i,t=0){cur=i;const p=P[i],a=p.analyzer||{},e=p.evaluation||{},c=p.costs||{},v=p.visuals||{},kw=encodeURIComponent((v.imageSearchKeyword||p.title)+' project');
+ const sc=(n,x)=>`<div>${n} <b>${+x||0}%</b></div><div class="bar"><i style="width:${+x||0}%"></i></div>`;
+ const pn=[
+ `<div class="card"><h2>${esc(p.title)}</h2><span class="tag">${esc(a.category)}</span><span class="tag">${esc(a.complexity)}</span><span class="tag">${esc(a.estimatedTimeWeeks)} أسبوع</span><p>${esc(p.description)}</p><h3>المهارات</h3>${(a.requiredSkills||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div><div class="card"><h2>التقييم الذكي</h2>${sc('الجدوى',a.feasibilityScore)}${sc('الابتكار',e.innovationScore)}${sc('القيمة السوقية',e.marketValueScore)}${sc('الصعوبة التقنية',e.technicalDifficultyScore)}${sc('الإجمالي',e.overallScore)}<h3>اقتراحات التحسين</h3><ul style="padding-inline-start:20px">${(e.improvementSuggestions||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`,
+ `<div class="card tbl"><h2>قائمة المكونات (BOM)</h2><table><tr><th>المكون</th><th>النوع</th><th>الغرض</th><th>الكمية</th><th>السعر</th><th>الأولوية</th></tr>${(p.components||[]).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.type)}</td><td>${esc(x.purpose)}</td><td>${esc(x.quantity)}</td><td>$${esc(x.estimatedPriceUSD)}</td><td>${esc(x.priority)}</td></tr>`).join('')}</table></div>`,
+ `<div class="card"><h2>خارطة الطريق</h2>${(p.roadmap||[]).map(r=>`<div class="ph"><h3>المرحلة ${esc(r.phaseNumber)}: ${esc(r.title)} <span class="tag">${esc(r.estimatedDays)} يوم</span></h3><p>${esc(r.objectives)}</p><ul style="padding-inline-start:20px">${(r.tasks||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p>🎯 ${esc(r.deliverables)}</p></div>`).join('')}</div>`,
+ `<div class="card"><h2>الميزانية</h2><div class="row"><div><p>الحد الأدنى</p><b class="grad" style="font-size:24px">$${esc(c.minimumBudget)}</b></div><div><p>الموصى به</p><b class="grad" style="font-size:24px">$${esc(c.recommendedBudget)}</b></div><div><p>المتميز</p><b class="grad" style="font-size:24px">$${esc(c.premiumBudget)}</b></div></div></div><div class="card noprint"><h2>🎲 محاكاة مونت كارلو للتكلفة</h2><p>3000 سيناريو لتقلب الأسعار لتعرف التكلفة الواقعية المحتملة.</p><canvas id="cv"></canvas><p id="so"></p><button class="pri" onclick="sim(${i})">▶ شغّل المحاكاة</button></div>`,
+ `<div class="card"><h2>تحليل المخاطر</h2>${(p.risks||[]).map(r=>`<div class="ph"><h3>⚠ ${esc(r.problem)} <span class="tag">احتمال: ${esc(r.probability)}</span><span class="tag">خطورة: ${esc(r.severity)}</span></h3><p>السبب: ${esc(r.cause)}</p><p>✅ الحل: ${esc(r.solution)}</p><p>🛡 الوقاية: ${esc(r.prevention)}</p></div>`).join('')}</div>`,
+ `<div class="card"><h2>الكود (${esc(p.code?.language)})</h2><p>${esc(p.code?.explanation)}</p><pre id="cd">${esc(p.code?.snippet)}</pre><br><button onclick="navigator.clipboard.writeText($('#cd').textContent).then(()=>toast('تم النسخ ✓'))">نسخ الكود</button></div>`,
+ `<div class="card"><h2>${esc(v.mainRenderTitle||'التصور المرئي')}</h2><svg viewBox="0 0 400 160" style="width:100%;border-radius:14px"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="400" height="160" fill="#0d1430"/>${Array.from({length:14},(_,k)=>`<circle cx="${(k*61+i*37)%400}" cy="${(k*47+20)%160}" r="${6+k%4*5}" fill="url(#g)" opacity=".${2+k%5}"/>`).join('')}<path d="M0 120 Q100 60 200 110 T400 80" stroke="url(#g)" stroke-width="3" fill="none"/></svg><p>${esc(v.mainRenderDescription)}</p><div style="display:flex;gap:8px;flex-wrap:wrap" class="noprint"><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${kw}">▶ فيديوهات</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${kw}">🖼 صور</a><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${kw}+simulation">🧪 محاكاة</a></div><h3 style="margin-top:14px">المخططات المقترحة</h3>${(p.diagrams||[]).map(d=>`<p><b>${esc(d.name)}</b>: ${esc(d.description)}</p>`).join('')}</div>`,
+ `<div class="card"><h2>🤖 المرشد الذكي</h2><div class="chat" id="ch2">${(p.chat||[]).map(m=>`<div class="m ${m.role==='user'?'u':'a'}">${esc(m.content)}</div>`).join('')}</div><div style="display:flex;gap:8px"><input id="q" placeholder="اسأل أي سؤال عن مشروعك..." onkeydown="event.key==='Enter'&&ask()"><button class="pri" onclick="ask()">إرسال</button></div></div>`];
+ $('#app').innerHTML=`<button onclick="home()" class="noprint" style="margin-bottom:10px">← رجوع</button> <button onclick="print()" class="noprint">🖨 تصدير PDF</button><div class="tabs">${T.map((x,k)=>`<button class="${k===t?'on':''}" onclick="show(${i},${k})">${x}</button>`).join('')}</div>${pn.map((h,k)=>`<div class="pane ${k===t?'on':''}">${h}</div>`).join('')}`;
+ scrollTo(0,0);const q=$('#ch2');q&&(q.scrollTop=q.scrollHeight)}
+async function ask(){const p=P[cur],q=$('#q').value.trim();if(!q)return;p.chat=p.chat||[];p.chat.push({role:'user',content:q});show(cur,7);
+ try{const r=await ai(p.chat.slice(-10),`أنت مرشد هندسي خبير باسم Forjex. أجب بالعربية بإيجاز ودقة عن مشروع "${p.title}": ${p.description}`);p.chat.push({role:'assistant',content:r})}catch(e){toast('خطأ: '+e.message)}save();show(cur,7)}
+function sim(i){const it=P[i].components||[],cv=$('#cv'),dpr=devicePixelRatio||1;cv.width=cv.clientWidth*dpr;cv.height=220*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);
+ const w=cv.clientWidth,r=[];for(let n=0;n<3000;n++){let t=0;for(const c of it){const u={high:.15,medium:.25}[String(c.priority).toLowerCase()]??.35;t+=(c.quantity||1)*(c.estimatedPriceUSD||0)*(1+(Math.random()*3-1.5)*u*1.3)}r.push(t*(1+Math.random()*.12))}
+ r.sort((a,b)=>a-b);const lo=r[0],hi=r[2999],B=36,h=Array(B).fill(0);r.forEach(x=>h[Math.min(B-1,Math.floor((x-lo)/(hi-lo||1)*B))]++);const mx=Math.max(...h);let s=0;
+ const f=()=>{s=Math.min(1,s+.04);g.clearRect(0,0,w,220);h.forEach((v,k)=>{const bh=v/mx*190*s,x=k*w/B;const gr=g.createLinearGradient(0,220,0,220-bh);gr.addColorStop(0,'#8b5cf6');gr.addColorStop(1,'#22d3ee');g.fillStyle=gr;g.fillRect(x+2,215-bh,w/B-4,bh)});s<1&&requestAnimationFrame(f)};f();
+ $('#so').innerHTML=`المتوسط الأرجح: <b class="grad">$${Math.round(r[1500]).toLocaleString()}</b> · بنسبة أمان 90%: <b class="grad">$${Math.round(r[2699]).toLocaleString()}</b> · نطاق: $${Math.round(r[60])} – $${Math.round(r[2940])}`}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inst').style.display='inline-flex'});
+function install(){dp&&dp.prompt()}
+if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)setTimeout(()=>toast('للتثبيت على الآيفون: مشاركة ← إضافة إلى الشاشة الرئيسية'),2500);
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+home();
+</script>
+</body>
+</html>
